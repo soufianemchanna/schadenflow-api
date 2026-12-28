@@ -1,4 +1,4 @@
-package com.sosmoch.schadenflow.agent.internal;
+package com.sosmoch.schadenflow.agent;
 
 public enum Specialization {
     MOTOR_VEHICLE,

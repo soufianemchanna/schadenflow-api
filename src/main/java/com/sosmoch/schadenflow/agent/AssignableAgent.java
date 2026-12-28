@@ -1,4 +1,6 @@
 package com.sosmoch.schadenflow.agent;
 
-public record AssignableAgent() {
+import java.util.UUID;
+
+public record AssignableAgent(UUID id, UUID userId, String agentName, Specialization specialization) {
 }

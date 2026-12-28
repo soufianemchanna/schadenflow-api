@@ -2,6 +2,7 @@ package com.sosmoch.schadenflow.agent.internal;
 
 
 import com.sosmoch.schadenflow.agent.AgentWorkloadPort;
+import com.sosmoch.schadenflow.agent.Specialization;
 import com.sosmoch.schadenflow.agent.dto.AgentView;
 import com.sosmoch.schadenflow.agent.dto.CreateAgentRequest;
 import com.sosmoch.schadenflow.agent.dto.UpdateAgentRequest;
@@ -79,18 +80,21 @@ public class AgentService {
         return AgentView.from(agent, agentWorkloadPort.countActiveClaims(agent.getId()));
     }
 
+    @Transactional
     public AgentView toggleAvailability(UUID id) {
-        Agent agent = agentRepository.findById(id).orElseThrow(() -> new AgentNotFoundException(id.toString()));
+        Agent agent = agentRepository.findByIdForUpdate(id).orElseThrow(() -> new AgentNotFoundException(id.toString()));
         agent.setAvailable(!agent.isAvailable());
         return AgentView.from(agentRepository.save(agent), agentWorkloadPort.countActiveClaims(agent.getId()));
     }
 
+
+    @Transactional
     public void deleteAgent(UUID id) {
-        Agent agent = agentRepository.findById(id).orElseThrow(() -> new AgentNotFoundException(id.toString()));
+        Agent agent = agentRepository.findByIdForUpdate(id).orElseThrow(() -> new AgentNotFoundException(id.toString()));
         if(agentWorkloadPort.countActiveClaims(agent.getId()) > 0){
             throw new AgentHasOpenClaimsException();
         }
-        agent.setActive(false);
+        userFacade.disableUser(agent.getUserId());
         agentRepository.delete(agent);
     }
 

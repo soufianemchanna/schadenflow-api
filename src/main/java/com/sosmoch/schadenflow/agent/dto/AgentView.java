@@ -1,7 +1,7 @@
 package com.sosmoch.schadenflow.agent.dto;
 
 import com.sosmoch.schadenflow.agent.internal.Agent;
-import com.sosmoch.schadenflow.agent.internal.Specialization;
+import com.sosmoch.schadenflow.agent.Specialization;
 
 import java.util.UUID;
 

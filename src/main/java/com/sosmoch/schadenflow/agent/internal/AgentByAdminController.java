@@ -1,6 +1,7 @@
 package com.sosmoch.schadenflow.agent.internal;
 
 
+import com.sosmoch.schadenflow.agent.Specialization;
 import com.sosmoch.schadenflow.agent.dto.AgentView;
 import com.sosmoch.schadenflow.agent.dto.CreateAgentRequest;
 import com.sosmoch.schadenflow.agent.dto.UpdateAgentRequest;

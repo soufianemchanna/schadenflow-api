@@ -1,5 +1,6 @@
 package com.sosmoch.schadenflow.agent.internal;
 
+import com.sosmoch.schadenflow.agent.Specialization;
 import com.sosmoch.schadenflow.core.database.SoftDeletable;
 import jakarta.persistence.*;
 import lombok.*;

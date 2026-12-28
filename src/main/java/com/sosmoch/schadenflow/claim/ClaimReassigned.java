@@ -1,4 +1,7 @@
 package com.sosmoch.schadenflow.claim;
 
-public record ClaimReassigned() {
-}
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public record ClaimReassigned(UUID claimId, String claimNumber, UUID insuredClientId,
+                              UUID previousAgentId, UUID newAgentId, LocalDateTime occurredAt) implements ClaimDomainEvent {}

@@ -1,5 +1,6 @@
-package com.sosmoch.schadenflow.claim;
+package com.sosmoch.schadenflow.claim.exceptions;
 
+import com.sosmoch.schadenflow.claim.ClaimStatus;
 import lombok.Getter;
 
 import java.util.UUID;

@@ -1,4 +1,8 @@
 package com.sosmoch.schadenflow.claim;
 
-public record ClaimSubmitted() {
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public record ClaimSubmitted(UUID claimId, String claimNumber, UUID clientId, LocalDateTime
+                             occurredAt) implements ClaimDomainEvent {
 }

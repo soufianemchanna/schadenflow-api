@@ -2,5 +2,5 @@
 
 
 
-@org.springframework.modulith.NamedInterface("agent-exceptions")
-package com.sosmoch.schadenflow.agent.exceptions;
+@org.springframework.modulith.NamedInterface("claim-exceptions")
+package com.sosmoch.schadenflow.claim.exceptions;

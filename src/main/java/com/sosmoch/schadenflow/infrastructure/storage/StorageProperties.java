@@ -6,7 +6,8 @@ import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties("storage")
-@Getter @Setter
+@Getter
+@Setter
 public class StorageProperties {
     String bucketName;
     String region;

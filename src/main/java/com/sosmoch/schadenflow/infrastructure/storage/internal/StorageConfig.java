@@ -9,6 +9,7 @@ import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.S3Configuration;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 
 import java.net.URI;
@@ -41,6 +42,8 @@ public class StorageConfig {
 
         var builder = S3Presigner.builder()
                 .region(Region.of(props.getRegion()))
+                .serviceConfiguration(S3Configuration.builder()
+                        .pathStyleAccessEnabled(props.isPathStyleAccess()).build())
                 .credentialsProvider(credentials);
 
         if (props.getEndpoint() != null && !props.getEndpoint().isBlank()) {

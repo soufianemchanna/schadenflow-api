@@ -19,7 +19,7 @@ storage:
   bucket-name: claims-documents
   region: us-east-1
   path-style-access: true
-  presigned-url-expiration-minutes: 10
+  presigned-url-expiration-minutes: 20
 
 management:
   endpoints:

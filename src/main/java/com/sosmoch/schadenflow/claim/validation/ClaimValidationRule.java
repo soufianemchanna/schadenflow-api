@@ -1,4 +1,5 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.validation;
+
 
 interface ClaimValidationRule {
     ValidationResult evaluate(ClaimValidationContext ctx);

@@ -1,14 +1,19 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.validation;
 
 
+import com.sosmoch.schadenflow.claim.ClaimInfoProvided;
+import com.sosmoch.schadenflow.claim.ClaimSubmitted;
+import com.sosmoch.schadenflow.claim.documents.ClaimDocumentService;
 import com.sosmoch.schadenflow.claim.domain.Claim;
 import com.sosmoch.schadenflow.claim.domain.ClaimActor;
 import com.sosmoch.schadenflow.claim.ClaimStatus;
-import com.sosmoch.schadenflow.claim.domain.ClaimDocumentRepository;
 import com.sosmoch.schadenflow.claim.domain.ClaimRepository;
+import com.sosmoch.schadenflow.claim.lifecycle.ClaimCommandService;
+import com.sosmoch.schadenflow.claim.integration.ClaimContractGateway;
 import com.sosmoch.schadenflow.insuredclient.dto.ContractView;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -24,10 +29,23 @@ class ClaimAutoValidator {
     private static final int MAX_NOTE_LENGTH = 2000;
 
     private final ClaimRepository claims;
-    private final ClaimDocumentRepository documents;
+    private final ClaimDocumentService documents;
     private final ClaimContractGateway contracts;
     private final ClaimCommandService commands;
     private final List<ClaimValidationRule> rules;
+
+    @ApplicationModuleListener
+    void on(ClaimSubmitted event) {
+        validate(event.claimId());
+    }
+
+    /** Only when the info was requested during review. If the agent asked, the agent continues the work. */
+    @ApplicationModuleListener
+    void on(ClaimInfoProvided event) {
+        if (event.resumedStatus() == ClaimStatus.UNDER_REVIEW) {
+            validate(event.claimId());
+        }
+    }
 
     private void validate(UUID claimId){
         Claim claim = claims.findById(claimId).orElse(null);
@@ -50,7 +68,7 @@ class ClaimAutoValidator {
         ClaimValidationContext ctx = new ClaimValidationContext(
                 claim,
                 contract.get(),
-                documents.countByClaimId(claimId)
+                documents.count(claimId)
         );
 
         List<String> rejections = new ArrayList<>();

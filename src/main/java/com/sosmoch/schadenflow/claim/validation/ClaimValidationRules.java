@@ -1,10 +1,11 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.validation;
 
 import com.sosmoch.schadenflow.claim.domain.Claim;
 import com.sosmoch.schadenflow.claim.ClaimStatus;
 import com.sosmoch.schadenflow.claim.domain.ClaimRepository;
 import com.sosmoch.schadenflow.insuredclient.dto.ContractView;
 import com.sosmoch.schadenflow.insuredclient.enums.ContractStatus;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -13,15 +14,16 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
-import static com.sosmoch.schadenflow.claim.internal.ValidationResult.pass;
-import static com.sosmoch.schadenflow.claim.internal.ValidationResult.reject;
-import static com.sosmoch.schadenflow.claim.internal.ValidationResult.needInfo;
+import static com.sosmoch.schadenflow.claim.validation.ValidationResult.pass;
+import static com.sosmoch.schadenflow.claim.validation.ValidationResult.reject;
+import static com.sosmoch.schadenflow.claim.validation.ValidationResult.needInfo;
+@Slf4j
 final class ClaimValidationRules {
     private ClaimValidationRules() {}
 
     @Component
     @Order(10)
-    static class ContractActiveRule implements ClaimValidationRule{
+    static class ContractActiveRule implements ClaimValidationRule {
         @Override
         public ValidationResult evaluate(ClaimValidationContext ctx){
             ContractStatus status = ctx.contract().status();
@@ -65,7 +67,7 @@ final class ClaimValidationRules {
     static class DeclarationDeadlineRule implements ClaimValidationRule{
         private final int maxDays;
 
-        DeclarationDeadlineRule(@Value("${schadenflow.claim.declaration-deadline-days:30}") int maxDays) {
+        DeclarationDeadlineRule(@Value("${claims.declaration-deadline-days:30}") int maxDays) {
             this.maxDays = maxDays;
         }
         @Override

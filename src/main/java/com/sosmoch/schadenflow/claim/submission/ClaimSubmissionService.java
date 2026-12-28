@@ -1,10 +1,13 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.submission;
 
 
 import com.sosmoch.schadenflow.claim.documents.ClaimDocumentService;
+import com.sosmoch.schadenflow.claim.documents.DocumentRef;
+import com.sosmoch.schadenflow.claim.documents.PreparedUploads;
+import com.sosmoch.schadenflow.claim.documents.UploadRequest;
 import com.sosmoch.schadenflow.claim.domain.*;
-import com.sosmoch.schadenflow.claim.dto.ClaimDtos;
 import com.sosmoch.schadenflow.claim.exceptions.InvalidClaimRequestException;
+import com.sosmoch.schadenflow.claim.integration.ClaimContractGateway;
 import com.sosmoch.schadenflow.core.identity.Performers;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -30,17 +33,17 @@ public class ClaimSubmissionService {
         this.tx = tx;
     }
 
-    public ClaimDtos.PreparedUploads preparedUploads(List<ClaimDtos.UploadRequest> files){
+    public PreparedUploads preparedUploads(List<UploadRequest> files){
         UUID claimId = UUID.randomUUID();
-        return new ClaimDtos.PreparedUploads(claimId, documents.prepareUploads(claimId, files));
+        return new PreparedUploads(claimId, documents.prepareUploads(claimId, files));
     }
 
-    public ClaimDtos.ClaimReceipt submit(UUID insuredClientId, ClaimDtos.SubmitClaimCommand command){
+    public ClaimReceipt submit(UUID insuredClientId, SubmitClaimCommand command){
         contracts.validateForSubmission(command.contractId(), insuredClientId);
         if(claims.existsById(command.claimId())){
             throw new InvalidClaimRequestException("Claim already submitted");
         }
-        List<ClaimDtos.DocumentRef> refs = command.documents() == null ? List.of() : command.documents();
+        List<DocumentRef> refs = command.documents() == null ? List.of() : command.documents();
         documents.verify(command.claimId(), refs);
 
         String claimNumber = numberGenerator.next();
@@ -52,7 +55,7 @@ public class ClaimSubmissionService {
             documents.persist(claim, refs);
             history.save(ClaimStatusHistory.of(claim.getId(), null, claim.getStatus(),
                     insuredClientId, Performers.CLIENT, null));
-            return new ClaimDtos.ClaimReceipt(claim.getId(), claim.getClaimNumber(), claim.getStatus(), claim.getSubmittedAt());
+            return new ClaimReceipt(claim.getId(), claim.getClaimNumber(), claim.getStatus(), claim.getSubmittedAt());
         });
     }
 }

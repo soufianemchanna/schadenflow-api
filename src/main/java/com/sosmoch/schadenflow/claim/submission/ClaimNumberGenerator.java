@@ -1,4 +1,4 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.submission;
 
 import jakarta.persistence.EntityManager;
 import org.springframework.stereotype.Component;

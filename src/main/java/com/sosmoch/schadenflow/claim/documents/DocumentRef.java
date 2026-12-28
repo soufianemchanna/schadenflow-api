@@ -1,4 +1,4 @@
-package com.sosmoch.schadenflow.claim.submission;
+package com.sosmoch.schadenflow.claim.documents;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;

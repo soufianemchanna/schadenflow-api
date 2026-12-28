@@ -1,4 +1,3 @@
 package com.sosmoch.schadenflow.claim.documents;
 
-public record UploadTarget() {
-}
+public record UploadTarget(String fileName, String objectKey, String uploadUrl) {}

@@ -1,4 +1,4 @@
-package com.sosmoch.schadenflow.claim.query;
+package com.sosmoch.schadenflow.claim.documents;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

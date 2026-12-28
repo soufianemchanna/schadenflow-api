@@ -1,14 +1,12 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.documents;
 
 
 import com.sosmoch.schadenflow.claim.domain.Claim;
-import com.sosmoch.schadenflow.claim.documents.ClaimDocument;
-import com.sosmoch.schadenflow.claim.domain.ClaimDocumentRepository;
-import com.sosmoch.schadenflow.claim.dto.ClaimDtos;
 import com.sosmoch.schadenflow.claim.exceptions.InvalidClaimRequestException;
 import com.sosmoch.schadenflow.infrastructure.storage.StorageProperties;
 import com.sosmoch.schadenflow.infrastructure.storage.StorageService;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.util.HashSet;
@@ -22,6 +20,7 @@ public class ClaimDocumentService {
     static final long MAX_SIZE_BYTES = 10L * 1024 * 1024;
     static final Set<String> ALLOWED_MIME = Set.of("application/pdf", "image/jpeg", "image/png");
     static final Duration UPLOAD_URL_TTL = Duration.ofMinutes(15);
+    static final Duration DOWNLOAD_URL_TTL = Duration.ofMinutes(10);
 
     private final StorageService storage;
     private final ClaimDocumentRepository documents;
@@ -33,7 +32,7 @@ public class ClaimDocumentService {
         this.props = props;
     }
 
-    public List<ClaimDtos.UploadTarget> prepareUploads(UUID claimId, List<ClaimDtos.UploadRequest> files) {
+    public List<UploadTarget> prepareUploads(UUID claimId, List<UploadRequest> files) {
         if (files == null || files.isEmpty()) {
             throw new InvalidClaimRequestException("At least one file is required");
         }
@@ -43,18 +42,18 @@ public class ClaimDocumentService {
         return files.stream().map(f -> {
             validate(f.fileName(), f.mimeType(), f.sizeBytes());
             String key = "claims/%s/%s-%s".formatted(claimId, UUID.randomUUID(), sanitize(f.fileName()));
-            return new ClaimDtos.UploadTarget(f.fileName(), key, storage.generateUploadUrl(key, f.mimeType()).toString());
+            return new UploadTarget(f.fileName(), key, storage.generateUploadUrl(key, f.mimeType()).toString());
         }).toList();
     }
 
-    public void verify(UUID claimId, List<ClaimDtos.DocumentRef> refs) {
+    public void verify(UUID claimId, List<DocumentRef> refs) {
         if (refs.isEmpty()) return;
         if (documents.countByClaimId(claimId) + refs.size() > MAX_FILES) {
             throw new InvalidClaimRequestException("A claim can have at most " + MAX_FILES + " documents");
         }
         String prefix = "claims/" + claimId + "/";
         Set<String> seen = new HashSet<>();
-        for (ClaimDtos.DocumentRef ref : refs) {
+        for (DocumentRef ref : refs) {
             validate(ref.fileName(), ref.mimeType(), ref.sizeBytes());
             String key = ref.objectKey();
             if (key == null || !key.startsWith(prefix) || key.contains("..")
@@ -67,8 +66,8 @@ public class ClaimDocumentService {
         }
     }
 
-    public void persist(Claim claim, List<ClaimDtos.DocumentRef> refs) {
-        for (ClaimDtos.DocumentRef ref : refs) {
+    public void persist(Claim claim, List<DocumentRef> refs) {
+        for (DocumentRef ref : refs) {
             documents.save(ClaimDocument.builder()
                     .claim(claim)
                     .fileName(ref.fileName())
@@ -79,6 +78,18 @@ public class ClaimDocumentService {
                     .objectKey(ref.objectKey())
                     .build());
         }
+    }
+
+    public long count(UUID claimId) {
+        return documents.countByClaimId(claimId);
+    }
+
+    @Transactional(readOnly = true)
+    public List<ClaimDocumentView> listWithDownloadUrls(UUID claimId) {
+        return documents.findByClaimIdOrderByUploadedAtAsc(claimId).stream()
+                .map(d -> new ClaimDocumentView(d.getId(), d.getFileName(), d.getMimeType(), d.getFileSizeBytes(),
+                        d.getUploadedAt(), storage.generateDownloadUrl(d.getObjectKey()).toString()))
+                .toList();
     }
 
     private static void validate(String fileName, String mimeType, long sizeBytes) {

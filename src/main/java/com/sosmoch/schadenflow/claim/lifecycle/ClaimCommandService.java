@@ -1,11 +1,13 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.lifecycle;
 
 
 import com.sosmoch.schadenflow.claim.documents.ClaimDocumentService;
+import com.sosmoch.schadenflow.claim.documents.DocumentRef;
+import com.sosmoch.schadenflow.claim.documents.UploadRequest;
+import com.sosmoch.schadenflow.claim.documents.UploadTarget;
 import com.sosmoch.schadenflow.claim.domain.*;
 import com.sosmoch.schadenflow.claim.ClaimStatus;
 import com.sosmoch.schadenflow.claim.exceptions.InvalidClaimTransitionException;
-import com.sosmoch.schadenflow.claim.dto.ClaimDtos;
 import com.sosmoch.schadenflow.claim.exceptions.InvalidClaimRequestException;
 import com.sosmoch.schadenflow.core.identity.Performers;
 import org.springframework.security.access.AccessDeniedException;
@@ -80,17 +82,17 @@ public class ClaimCommandService {
 
     // ---------------------------------------------------------------- client: answer an info request
 
-    public List<ClaimDtos.UploadTarget> prepareInfoUploads(UUID claimId, ClaimActor client, List<ClaimDtos.UploadRequest> files) {
+    public List<UploadTarget> prepareInfoUploads(UUID claimId, ClaimActor client, List<UploadRequest> files) {
         requireRole(client, CLIENT);
         requireNeedMoreInfo(ClaimAccessPolicy.load(claims, claimId, client));
         return documents.prepareUploads(claimId, files);
     }
 
-    public void provideInfo(UUID claimId, ClaimActor client, String message, List<ClaimDtos.DocumentRef> refs) {
+    public void provideInfo(UUID claimId, ClaimActor client, String message, List<DocumentRef> refs) {
         requireRole(client, CLIENT);
         requireNeedMoreInfo(ClaimAccessPolicy.load(claims, claimId, client));
 
-        List<ClaimDtos.DocumentRef> docs = refs == null ? List.of() : refs;
+        List<DocumentRef> docs = refs == null ? List.of() : refs;
         if (docs.isEmpty() && (message == null || message.isBlank())) {
             throw new InvalidClaimRequestException("Provide a message or at least one document");
         }

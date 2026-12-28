@@ -20,6 +20,13 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  modulith:
+    events:
+      republish-outstanding-events-on-restart: true
+  data:
+    web:
+      pageable:
+        max-page-size: 100
 server:
   port: 8080
 
@@ -37,3 +44,7 @@ app:
     expiration-ms: 86400000
   external:
     api-key: ${EXTERNAL_API_KEY}
+claims:
+  validation:
+    declaration-deadline-days: ${CLAIMS_VALIDATION_DECLARATION_DEADLINE_DAYS:30}
+    min-documents: ${CLAIMS_VALIDATION_MIN_DOCUMENTS:1}

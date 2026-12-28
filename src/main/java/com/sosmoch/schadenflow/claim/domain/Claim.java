@@ -1,8 +1,9 @@
-package com.sosmoch.schadenflow.claim;
+package com.sosmoch.schadenflow.claim.domain;
 
 
+import com.sosmoch.schadenflow.claim.*;
 import com.sosmoch.schadenflow.claim.exceptions.InvalidClaimTransitionException;
-import com.sosmoch.schadenflow.claim.internal.ClaimDomainEvent;
+import com.sosmoch.schadenflow.claim.ClaimDomainEvent;
 import com.sosmoch.schadenflow.core.database.SoftDeletable;
 import jakarta.persistence.*;
 import lombok.*;
@@ -57,7 +58,10 @@ public class Claim extends SoftDeletable {
     private LocalDateTime assignedAt;
 
 
-    private String rejectionReason; // extendable by creating claims_responses table
+    @Column(length = 2000)
+    private String rejectionReason;
+
+    @Column(length = 2000)
     private String resolutionReason;
 
     @Column(nullable = false)
@@ -148,7 +152,6 @@ public class Claim extends SoftDeletable {
 
     public void requestMoreInfo(String message){
         requireText(message, "message");
-        moveTo(ClaimStatus.NEED_MORE_INFO);
         ClaimStatus from = this.status;
         moveTo(ClaimStatus.NEED_MORE_INFO);
         this.resumeStatus = from;

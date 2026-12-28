@@ -1,16 +1,14 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.domain;
 
-import com.sosmoch.schadenflow.claim.domain.Claim;
-import com.sosmoch.schadenflow.claim.domain.ClaimActor;
 import com.sosmoch.schadenflow.claim.exceptions.ClaimNotFoundException;
 
 import java.util.UUID;
 
-final class ClaimAccessPolicy {
+public final class ClaimAccessPolicy {
 
     private ClaimAccessPolicy() {}
 
-    static boolean canAccess(Claim claim, ClaimActor actor){
+    public static boolean canAccess(Claim claim, ClaimActor actor){
         return switch (actor.role()){
             case ADMIN, SYSTEM -> true;
             case CLIENT -> claim.getInsuredClientId().equals(actor.id());
@@ -19,7 +17,7 @@ final class ClaimAccessPolicy {
         };
     }
 
-    static Claim load(ClaimRepository repository, UUID claimId, ClaimActor actor){
+    public static Claim load(ClaimRepository repository, UUID claimId, ClaimActor actor){
         return repository.findById(claimId)
                 .filter(claim -> canAccess(claim, actor))
                 .orElseThrow(() -> new ClaimNotFoundException(claimId));

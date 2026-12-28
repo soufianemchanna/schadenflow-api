@@ -1,4 +1,4 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.documents;
 
 
 import com.sosmoch.schadenflow.claim.domain.Claim;

@@ -1,4 +1,4 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.domain;
 
 
 import com.sosmoch.schadenflow.claim.ClaimStatus;
@@ -23,11 +23,11 @@ public class ClaimStatusHistory {
     private UUID claimId;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, updatable = false)
+    @Column(updatable = false)
     private ClaimStatus fromStatus;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, updatable = false)
+    @Column(updatable = false, nullable = false)
     private ClaimStatus toStatus;
 
     @Column(updatable = false)

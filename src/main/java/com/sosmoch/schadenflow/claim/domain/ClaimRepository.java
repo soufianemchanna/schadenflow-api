@@ -1,6 +1,5 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.domain;
 
-import com.sosmoch.schadenflow.claim.domain.Claim;
 import com.sosmoch.schadenflow.claim.ClaimStatus;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -23,7 +22,7 @@ public interface ClaimRepository extends JpaRepository<Claim, UUID>, JpaSpecific
 
     long countByAssignedAgentIdAndStatusIn(UUID assignedAgentId, Collection<ClaimStatus> statuses);
 
-    @Query("SELECT c.id FROM Claim c WHERE c.status = :status")
+    @Query("SELECT c.id FROM Claim c WHERE c.status = :status ORDER BY c.submittedAt ASC")
     List<UUID> findIdsByStatus(@Param("status") ClaimStatus status, Pageable pageable);
 
 
@@ -50,7 +49,8 @@ public interface ClaimRepository extends JpaRepository<Claim, UUID>, JpaSpecific
         WHERE c.contractId = :contractId
             and c.incidentDate = :incidentDate
                 and c.amount = :amount
-                    and c.status <> :excluded
+                    and c.id <> :id
+                        and c.status <> :excluded
     """)
     List<String> findDuplicateClaimNumbers(@Param("contractId") UUID contractId,@Param("incidentDate") LocalDate incidentDate,@Param("amount") BigDecimal amount,@Param("id") UUID id,@Param("excluded") ClaimStatus excluded);
 

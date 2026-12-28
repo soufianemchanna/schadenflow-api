@@ -1,4 +1,4 @@
-package com.sosmoch.schadenflow.claim;
+package com.sosmoch.schadenflow.claim.domain;
 
 import com.sosmoch.schadenflow.core.identity.Performers;
 

@@ -1,4 +1,4 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.notes;
 
 import com.sosmoch.schadenflow.claim.domain.Claim;
 import jakarta.persistence.*;

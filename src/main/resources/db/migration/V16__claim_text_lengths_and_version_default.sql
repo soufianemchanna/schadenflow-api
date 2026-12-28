@@ -1,0 +1,7 @@
+ALTER TABLE claims ALTER COLUMN rejection_reason  TYPE VARCHAR(2000);
+ALTER TABLE claims ALTER COLUMN resolution_reason TYPE VARCHAR(2000);
+ALTER TABLE claim_status_history ALTER COLUMN note TYPE VARCHAR(2000);
+
+UPDATE claims SET version = 0 WHERE version IS NULL;
+ALTER TABLE claims ALTER COLUMN version SET DEFAULT 0;
+ALTER TABLE claims ALTER COLUMN version SET NOT NULL;

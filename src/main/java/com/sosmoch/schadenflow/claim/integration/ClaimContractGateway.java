@@ -1,4 +1,4 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.integration;
 
 
 import com.sosmoch.schadenflow.insuredclient.ContractFacade;
@@ -17,16 +17,16 @@ public class ClaimContractGateway {
     }
 
     /** Submission time: ownership (and whatever else the contract module enforces). Throws if invalid. */
-    ContractView validateForSubmission(UUID contractId, UUID insuredClientId) {
+    public ContractView validateForSubmission(UUID contractId, UUID insuredClientId) {
         return contractFacade.validateContractForClaim(contractId, insuredClientId);
     }
 
-    Optional<ContractView> find(UUID contractId) {
+    public Optional<ContractView> find(UUID contractId) {
         return contractFacade.findContract(contractId);
     }
 
     /** Validation time: current contract data for the rule chain, and productType for step 4. */
-    ContractView get(UUID contractId) {
+    public ContractView get(UUID contractId) {
         return contractFacade.getContract(contractId);
     }
 }

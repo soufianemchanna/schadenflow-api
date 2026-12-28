@@ -1,4 +1,4 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.assignment;
 
 
 import com.sosmoch.schadenflow.agent.AgentFacade;
@@ -9,6 +9,8 @@ import com.sosmoch.schadenflow.claim.domain.ClaimActor;
 import com.sosmoch.schadenflow.claim.ClaimStatus;
 import com.sosmoch.schadenflow.claim.domain.ClaimRepository;
 import com.sosmoch.schadenflow.claim.exceptions.InvalidClaimRequestException;
+import com.sosmoch.schadenflow.claim.lifecycle.ClaimCommandService;
+import com.sosmoch.schadenflow.claim.integration.ClaimContractGateway;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

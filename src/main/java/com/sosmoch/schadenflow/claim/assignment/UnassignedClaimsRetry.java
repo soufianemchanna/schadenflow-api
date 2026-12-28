@@ -1,4 +1,4 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.assignment;
 
 
 import com.sosmoch.schadenflow.claim.ClaimStatus;
@@ -23,7 +23,7 @@ class UnassignedClaimsRetry {
         this.assignment = assignment;
     }
 
-    // Oldest validated claims comes first
+    // Oldest validated claims come first
     @Scheduled(initialDelayString = "PT2M", fixedDelayString = "PT5M")
     void retry(){
         for(UUID claimId : claims.findIdsByStatus(ClaimStatus.VALIDATED, PageRequest.of(0, BATCH_SIZE))){

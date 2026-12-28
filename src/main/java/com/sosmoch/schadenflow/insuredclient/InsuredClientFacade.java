@@ -16,5 +16,5 @@ public interface InsuredClientFacade {
     long countInsuredClients();
     void linkUserAccount(UUID userId, String clientNumber);
 
-
+    Optional<UUID> findInsuredClientIdByUserId(UUID userId);
 }

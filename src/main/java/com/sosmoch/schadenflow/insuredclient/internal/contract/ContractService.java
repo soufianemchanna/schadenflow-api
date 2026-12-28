@@ -20,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -124,6 +125,11 @@ public class ContractService implements ContractFacade {
 
     public Page<ContractView> getAll(Pageable pageable){
         return contractRepository.findAll(pageable).map(this::toContractResponse);
+    }
+
+    @Override
+    public Optional<ContractView> findContract(UUID id) {
+        return contractRepository.findById(id).map(this::toContractResponse);
     }
 
     public ContractView updateContractStatus(UUID id, ContractStatus status){

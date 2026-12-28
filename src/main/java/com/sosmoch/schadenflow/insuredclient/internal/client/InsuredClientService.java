@@ -134,6 +134,11 @@ public class InsuredClientService implements InsuredClientFacade {
         return toInsuredClientResponse(insuredClientRepository.save(client));
     }
 
+    @Override
+    public Optional<UUID> findInsuredClientIdByUserId(UUID userId) {
+        return insuredClientRepository.findByUserId(userId).map(InsuredClient::getId);
+    }
+
     private InsuredClientRepsonse toInsuredClientResponse(InsuredClient insuredClient){
         return InsuredClientRepsonse.from(insuredClient);
     }

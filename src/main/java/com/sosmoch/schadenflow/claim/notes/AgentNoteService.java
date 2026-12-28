@@ -1,11 +1,10 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.notes;
 
 
 import com.sosmoch.schadenflow.claim.domain.Claim;
 import com.sosmoch.schadenflow.claim.domain.ClaimAccessPolicy;
 import com.sosmoch.schadenflow.claim.domain.ClaimActor;
 import com.sosmoch.schadenflow.claim.domain.ClaimRepository;
-import com.sosmoch.schadenflow.claim.dto.ClaimDtos;
 import com.sosmoch.schadenflow.claim.exceptions.InvalidClaimRequestException;
 import com.sosmoch.schadenflow.core.identity.Performers;
 import org.springframework.security.access.AccessDeniedException;
@@ -29,7 +28,7 @@ public class AgentNoteService {
 
     /** Only the agent the claim is assigned to. */
     @Transactional
-    public ClaimDtos.AgentNoteView add(UUID claimId, ClaimActor agent, String content) {
+    public AgentNoteView add(UUID claimId, ClaimActor agent, String content) {
         if (agent.role() != Performers.AGENT) {
             throw new AccessDeniedException("Only agents can add notes");
         }
@@ -46,7 +45,7 @@ public class AgentNoteService {
 
     /** Assigned agent or admin. Clients never see notes. */
     @Transactional(readOnly = true)
-    public List<ClaimDtos.AgentNoteView> list(UUID claimId, ClaimActor actor) {
+    public List<AgentNoteView> list(UUID claimId, ClaimActor actor) {
         if (actor.role() != Performers.AGENT && actor.role() != Performers.ADMIN) {
             throw new AccessDeniedException("Notes are internal");
         }
@@ -54,7 +53,7 @@ public class AgentNoteService {
         return notes.findByClaimIdOrderByCreatedAtDesc(claimId).stream().map(AgentNoteService::toView).toList();
     }
 
-    private static ClaimDtos.AgentNoteView toView(AgentNote n) {
-        return new ClaimDtos.AgentNoteView(n.getId(), n.getAgentId(), n.getNoteContent(), n.getCreatedAt());
+    private static AgentNoteView toView(AgentNote n) {
+        return new AgentNoteView(n.getId(), n.getAgentId(), n.getNoteContent(), n.getCreatedAt());
     }
 }

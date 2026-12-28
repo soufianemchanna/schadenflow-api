@@ -1,4 +1,6 @@
 package com.sosmoch.schadenflow.claim.notes;
 
-public record AgentNoteView() {
-}
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public record AgentNoteView(UUID id, UUID agentId, String content, LocalDateTime createdAt) {}

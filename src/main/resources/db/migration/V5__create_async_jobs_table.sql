@@ -5,7 +5,7 @@ CREATE TABLE async_jobs
     success_count INTEGER NOT NULL,
     total_count   INTEGER NOT NULL,
     errors_json   OID,
-    started_at    TIMESTAMP WITHOUT TIME ZONE,
-    finished_at   TIMESTAMP WITHOUT TIME ZONE,
+    started_at    TIMESTAMPTZ,
+    finished_at   TIMESTAMPTZ,
     CONSTRAINT pk_async_jobs PRIMARY KEY (id)
 );

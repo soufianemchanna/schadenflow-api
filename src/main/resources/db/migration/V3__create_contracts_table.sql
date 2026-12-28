@@ -5,15 +5,15 @@ COLUMN start_date;
 CREATE TABLE contracts
 (
     id                UUID         NOT NULL,
-    deleted_at        TIMESTAMP WITHOUT TIME ZONE,
+    deleted_at        TIMESTAMPTZ,
     contract_number   VARCHAR(255) NOT NULL,
     insured_client_id UUID         NOT NULL,
     product_type      VARCHAR(255) NOT NULL,
     status            VARCHAR(255) NOT NULL,
     start_date        date         NOT NULL,
     end_date          date,
-    created_at        TIMESTAMP WITHOUT TIME ZONE NOT NULL,
-    updated_at        TIMESTAMP WITHOUT TIME ZONE,
+    created_at        TIMESTAMPTZ NOT NULL,
+    updated_at        TIMESTAMPTZ,
     CONSTRAINT pk_contracts PRIMARY KEY (id)
 );
 

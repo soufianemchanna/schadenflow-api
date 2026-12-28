@@ -6,5 +6,8 @@ import java.util.List;
 import java.util.UUID;
 
 interface ClaimDocumentRepository extends JpaRepository<ClaimDocument, UUID> {
-    List<ClaimDocument> findByClaimId(UUID claimId);
+    List<ClaimDocument> findByClaimIdOrderByUploadedAtAsc(UUID claimId);
+    long countByClaimId(UUID claimId);
+    boolean existsByObjectKey(String objectKey);
+
 }

@@ -1,12 +1,17 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.web;
 
 
+import com.sosmoch.schadenflow.claim.documents.PreparedUploads;
+import com.sosmoch.schadenflow.claim.documents.UploadTarget;
 import com.sosmoch.schadenflow.claim.domain.ClaimActor;
 import com.sosmoch.schadenflow.claim.ClaimStatus;
 import com.sosmoch.schadenflow.claim.lifecycle.ClaimCommandService;
+import com.sosmoch.schadenflow.claim.query.ClaimDetailView;
 import com.sosmoch.schadenflow.claim.query.ClaimQueryService;
+import com.sosmoch.schadenflow.claim.query.ClaimView;
+import com.sosmoch.schadenflow.claim.query.HistoryEntryView;
+import com.sosmoch.schadenflow.claim.submission.ClaimReceipt;
 import com.sosmoch.schadenflow.claim.submission.ClaimSubmissionService;
-import com.sosmoch.schadenflow.claim.web.ClaimActorResolver;
 import com.sosmoch.schadenflow.core.identity.UserPrincipal;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -19,8 +24,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-import com.sosmoch.schadenflow.claim.dto.ClaimDtos.*;
-import com.sosmoch.schadenflow.claim.internal.ClaimRequests.*;
+import com.sosmoch.schadenflow.claim.web.ClaimRequests.*;
 
 import java.net.URI;
 import java.util.List;

@@ -1,5 +1,7 @@
-package com.sosmoch.schadenflow.claim.internal;
-import com.sosmoch.schadenflow.claim.dto.ClaimDtos.*;
+package com.sosmoch.schadenflow.claim.web;
+import com.sosmoch.schadenflow.claim.documents.DocumentRef;
+import com.sosmoch.schadenflow.claim.documents.UploadRequest;
+import com.sosmoch.schadenflow.claim.submission.SubmitClaimCommand;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 

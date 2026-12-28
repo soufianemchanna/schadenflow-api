@@ -1,7 +1,8 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.web;
 
 
 import com.sosmoch.schadenflow.claim.notes.AgentNoteService;
+import com.sosmoch.schadenflow.claim.notes.AgentNoteView;
 import com.sosmoch.schadenflow.core.identity.UserPrincipal;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -9,8 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-import com.sosmoch.schadenflow.claim.dto.ClaimDtos.*;
-import com.sosmoch.schadenflow.claim.internal.ClaimRequests.*;
+import com.sosmoch.schadenflow.claim.web.ClaimRequests.*;
 
 import java.util.List;
 import java.util.UUID;

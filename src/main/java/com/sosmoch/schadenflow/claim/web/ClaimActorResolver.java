@@ -1,4 +1,4 @@
-package com.sosmoch.schadenflow.claim.internal;
+package com.sosmoch.schadenflow.claim.web;
 
 
 import com.sosmoch.schadenflow.agent.AgentFacade;

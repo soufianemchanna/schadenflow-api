@@ -10,26 +10,22 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Duration;
 import java.util.List;
 import java.util.UUID;
 
 @Service
 @Transactional(readOnly = true)
 public class ClaimQueryService {
-    private static final Duration DOWNLOAD_URL_TTL = Duration.ofMinutes(10);
 
     private final ClaimRepository claims;
     private final ClaimDocumentService documents;
     private final ClaimStatusHistoryRepository history;
-    private final StorageService storage;
 
     ClaimQueryService(ClaimRepository claims, ClaimDocumentService documents,
                       ClaimStatusHistoryRepository history, StorageService storage) {
         this.claims = claims;
         this.documents = documents;
         this.history = history;
-        this.storage = storage;
     }
 
     /** clientId / agentId come from the authenticated principal. */

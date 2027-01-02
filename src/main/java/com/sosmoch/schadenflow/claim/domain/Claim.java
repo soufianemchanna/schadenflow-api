@@ -176,8 +176,9 @@ public class Claim extends SoftDeletable {
         registerEvent(new ClaimResolved(id, claimNumber, insuredClientId, assignedAgentId, LocalDateTime.now()));
     }
 
-    public void close(){
+    public void close(boolean automatic) {
         moveTo(ClaimStatus.CLOSED);
+        registerEvent(new ClaimClosed(id, claimNumber, insuredClientId, automatic, LocalDateTime.now()));
     }
     // helper methods
     private void moveTo(ClaimStatus target){

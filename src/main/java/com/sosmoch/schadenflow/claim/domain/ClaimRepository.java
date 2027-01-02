@@ -64,4 +64,13 @@ public interface ClaimRepository extends JpaRepository<Claim, UUID>, JpaSpecific
         Long getActiveCount();
         LocalDateTime getLastAssignedAt();
     }
+
+    @Query("""
+        SELECT c.id FROM Claim c
+        WHERE c.status = :status AND c.resolvedAt < :cutoff
+        ORDER BY c.resolvedAt ASC
+        """)
+    List<UUID> findIdsResolvedBefore(@Param("status") ClaimStatus status,
+                                     @Param("cutoff") LocalDateTime cutoff,
+                                     Pageable pageable);
 }

@@ -13,6 +13,7 @@ CREATE TABLE users (
       last_login TIMESTAMPTZ NULL,
       password_hash varchar(255) NOT NULL,
       user_role varchar(255) NOT NULL,
+      enabled BOOLEAN DEFAULT TRUE NOT NULL,
       created_at TIMESTAMPTZ NOT NULL,
       deleted_at TIMESTAMPTZ NULL,
       CONSTRAINT uk_users_email UNIQUE (email),
@@ -28,12 +29,12 @@ CREATE TABLE users (
 
 CREATE TABLE agents (
         id                  uuid         DEFAULT gen_random_uuid() NOT NULL,
-        active_claims_count int4         NOT NULL,
         available           bool         NOT NULL,
         email               varchar(255) NOT NULL,
         agent_name          varchar(255) NOT NULL,
         specialization      varchar(255) NOT NULL,
         user_id             uuid NULL,
+        active BOOLEAN DEFAULT true NOT NULL,
         created_at          TIMESTAMPTZ NOT NULL,
         deleted_at          TIMESTAMPTZ NULL,
         CONSTRAINT pk_agents PRIMARY KEY (id),
@@ -77,7 +78,6 @@ CREATE TABLE insured_clients (
     email varchar(255) NOT NULL,
     full_name varchar(255) NOT NULL,
     gender varchar(255) NOT NULL,
-    product_type varchar(255) NOT NULL,
     start_date date NOT NULL,
     status varchar(255) NOT NULL,
     user_id uuid NULL,
@@ -86,8 +86,6 @@ CREATE TABLE insured_clients (
     deleted_at TIMESTAMPTZ NULL,
     CONSTRAINT ck_insured_clients_gender CHECK (gender in ('MALE', 'FEMALE')),
 	CONSTRAINT pk_insured_clients PRIMARY KEY (id),
-	CONSTRAINT ck_insured_clients_product_type
-	    CHECK (product_type IN ('COMMERCIAL_AND_LIABILITY', 'HEALTH_AND_ACCIDENT', 'MOTOR_VEHICLE', 'HEALTH_AND_ACCIDENT', 'PROPERTY_AND_HOUSEHOLD', 'LIFE_AND_PENSIONS', 'TRAVEL_AND_LEISURE')),
 	CONSTRAINT ck_insured_clients_status
 	    CHECK (status in ('PENDING_REGISTRATION', 'ACTIVE', 'SUSPENDED')),
 	CONSTRAINT uk_insured_clients_email UNIQUE (email),
@@ -107,16 +105,19 @@ CREATE TABLE claims (
     id uuid DEFAULT gen_random_uuid() NOT NULL,
     amount numeric(12, 2) NULL,
     assigned_agent_id uuid NULL,
-    claim_type varchar(255) NOT NULL,
     description varchar(2000) NOT NULL,
     insured_client_id uuid NOT NULL,
-    rejection_reason varchar(255) NULL,
+    rejection_reason varchar(2000) NULL,
     status varchar(255) NOT NULL,
+    resolution_reason VARCHAR(2000) NULL,
+    resume_status VARCHAR(255) NULL,
     submitted_at TIMESTAMPTZ NOT NULL,
+    resolved_at TIMESTAMPTZ NULL,
+    assigned_at TIMESTAMPTZ NULL,
+    incident_date DATE NOT NULL,
     updated_at TIMESTAMPTZ NOT NULL,
     deleted_at TIMESTAMPTZ NULL,
-    CONSTRAINT claims_claim_type_check
-        CHECK (claim_type IN ('COMMERCIAL_AND_LIABILITY', 'HEALTH_AND_ACCIDENT', 'MOTOR_VEHICLE', 'HEALTH_AND_ACCIDENT', 'PROPERTY_AND_HOUSEHOLD', 'LIFE_AND_PENSIONS', 'TRAVEL_AND_LEISURE')),
+    version BIGINT DEFAULT 0 NOT NULL,
 	CONSTRAINT pk_claims PRIMARY KEY (id),
 	CONSTRAINT fk_claim_agent FOREIGN KEY (assigned_agent_id) REFERENCES agents(id),
 	CONSTRAINT fk_claim_client FOREIGN KEY (insured_client_id) REFERENCES insured_clients(id),
@@ -189,17 +190,3 @@ CREATE TABLE claim_documents (
     CONSTRAINT pk_claim_documents PRIMARY KEY (id),
     CONSTRAINT fk_claim_document_claim FOREIGN KEY (claim_id) REFERENCES claims(id)
 );
-
-
--- INDEXES (FKs)
-
-CREATE INDEX idx_claims_agent ON claims(assigned_agent_id);
-CREATE INDEX idx_claims_client ON claims(insured_client_id);
-
-CREATE INDEX idx_notifications_claim ON notifications(claim_id);
-CREATE INDEX idx_notifications_user ON notifications(recipient_id);
-
-CREATE INDEX idx_agent_notes_claim ON agent_notes(claim_id);
-CREATE INDEX idx_agent_notes_agent ON agent_notes(agent_id);
-
-CREATE INDEX idx_claim_documents_claim ON claim_documents(claim_id);

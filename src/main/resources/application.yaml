@@ -48,3 +48,7 @@ claims:
   validation:
     declaration-deadline-days: ${CLAIMS_VALIDATION_DECLARATION_DEADLINE_DAYS:30}
     min-documents: ${CLAIMS_VALIDATION_MIN_DOCUMENTS:1}
+  auto-close:
+    after-business-days: ${CLAIMS_AUTO_CLOSE_AFTER_BUSINESS_DAYS:7}
+    cron: "${CLAIMS_AUTO_CLOSE_CRON:0 0 2 * * *}"
+    max-per-run: ${CLAIMS_AUTO_CLOSE_MAX_PER_RUN:500}

@@ -59,7 +59,12 @@ public class ClaimCommandService {
 
     public void close(UUID claimId, ClaimActor actor) {
         requireRole(actor, CLIENT, SYSTEM);
-        executor.apply(claimId, actor, null, Claim::close);
+        executor.apply(claimId, actor, null, c -> c.close(actor.role() == SYSTEM));
+    }
+
+    /** Used by the auto-close job */
+    public void autoClose(UUID claimId, String note) {
+        executor.apply(claimId, ClaimActor.system(), note, c -> c.close(true));
     }
 
     // ---------------------------------------------------------------- agent
